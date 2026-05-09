@@ -76,7 +76,7 @@ dependencies {
     //room & coroutine
     implementation(libs.room.runtime)        // Room runtime
     implementation(libs.room.ktx)            // Kotlin extensions for Room
-    //ksp(libs.room.compiler)                  // Room compiler with KSP
+    ksp(libs.room.compiler)                  // Room compiler with KSP
     implementation(libs.coroutines.core)
     implementation(libs.coroutines.android)
 
