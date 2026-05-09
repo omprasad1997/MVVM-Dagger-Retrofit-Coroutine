@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp) // Use KSP instead of kapt
 }
 
 android {
@@ -33,6 +35,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    kotlinOptions {
+        jvmTarget = "11"
+    }
+
+
+    buildFeatures{
+        viewBinding = true
+    }
 }
 
 dependencies {
@@ -44,4 +55,31 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    // Dagger dependencies
+    implementation(libs.dagger)
+    ksp(libs.dagger.compiler)
+
+//    implementation(libs.hilt.android)
+    //ksp(libs.hilt.compiler)
+
+    implementation(libs.androidx.activity.ktx)
+
+    implementation(libs.viewmodel.ktx)
+    implementation(libs.runtime.ktx)
+//    implementation(libs.android.arch.lifecycle)
+
+    //glide & retrofit
+    implementation(libs.glide)
+    implementation(libs.retrofit2)
+    implementation(libs.retrofit2.converter.gson)
+
+    //room & coroutine
+    implementation(libs.room.runtime)        // Room runtime
+    implementation(libs.room.ktx)            // Kotlin extensions for Room
+    //ksp(libs.room.compiler)                  // Room compiler with KSP
+    implementation(libs.coroutines.core)
+    implementation(libs.coroutines.android)
+
+    //browser
+    implementation(libs.androidx.browser)
 }
